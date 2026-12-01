@@ -1,0 +1,18 @@
+DeskBuddy | A Week With Your Tiny Coworker
+
+No names, accounts, typed text, or personal desktop screenshots needed.
+
+1. Windows version:
+2. Monitor count and display scaling (example: 2 monitors, 125%):
+3. Did the app open after extraction? If not, what error appeared?
+4. Which buddy did you keep, and why?
+5. Did you reopen it on day 2? Were you still using it on day 7?
+6. The animation that made you smile:
+7. The animation that needs a little help:
+8. Any blocked clicks, full-screen conflicts, noticeable heat, or fan noise?
+9. Were settings, hide/show, recovery, and quit easy to find?
+10. If you closed or removed it, what was the main reason?
+11. One thing you would love to see next:
+
+Send your answers to the person who invited you, or report reproducible
+problems in the project's GitHub Issues. Nothing is sent automatically.
