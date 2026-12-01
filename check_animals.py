@@ -18,7 +18,7 @@ def check():
     current=pet.animal
     gallery=Image.new('RGB',(1020,1020),'#eeeae1')
     d=ImageDraw.Draw(gallery)
-    font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',19)
+    font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',14)
     frames=[]
     try:
         assert len(ANIMALS)==9
@@ -46,7 +46,7 @@ def check():
             assert all((r,g,b)==(237,0,237) or not(r>100 and b>100 and g<60)
                        for r,g,b in rgb.get_flattened_data()),animal
         assert len(set(frames))==9
-        gallery.save(ROOT/'animals-preview.png')
+        gallery.save(ROOT/'media/meet-the-crew.png')
         pet.select_animal(current)
         print('PASS: all 9 unique skins, menu selection, title, simultaneous inputs, clean transparency')
     finally:

@@ -3,6 +3,7 @@ import runpy
 import sys
 import subprocess
 import time
+import textwrap
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 from input_state import Frame,key_layout
@@ -20,12 +21,12 @@ def render():
     m['Pet'].__init__.__globals__['S']=2
     pet=m['Pet'](test_mode=True)
     pet.idle_seconds=lambda now:0
-    title_font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',44)
-    body_font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',26)
-    small_font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',20)
-    plans=[('01-cat-working','cat','我赶稿，猫也加班','typing'),
-           ('02-capybara-rest','capybara','我离开，它提前退休','idle'),
-           ('03-redpanda-return','red_panda','回来时，抓到一只摸鱼搭子','return')]
+    title_font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',44)
+    body_font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',26)
+    small_font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',20)
+    plans=[('01-cat-working','cat','Deadline? We got this.','typing'),
+           ('02-capybara-rest','capybara','Out of office. In spirit.','idle'),
+           ('03-redpanda-return','red_panda','Caught napping. Again.','return')]
     try:
         for filename,animal,title,mode in plans:
             pet.select_animal(animal)
@@ -45,34 +46,35 @@ def render():
                         box=key[2]
                         f=Frame({key[1]},((box[0]+box[2])/2,(box[1]+box[3])/2),
                                 (434+(i%20-10),350+(i%12-6)),(i%9==0,False,False),True,True,.9)
-                    if mode=='typing': label='你打字，它敲键盘；你动鼠标，它也跟着忙。'
+                    if mode=='typing': label='You type. They tap. You click. They hustle.'
                     elif mode=='idle':
                         if t<6:
                             state=IdleFrame('light',int(t//2)%3,(t%2)*2)
-                            label='闲置 1 分钟：嚼草、动耳朵、慢慢转头。'
+                            label='One quiet minute. Time for a tiny side quest.'
                         else:
                             state=IdleFrame('deep',0,t-6)
-                            label='闲置 5 分钟：闭目养神，继续保持淡定。'
+                            label='Five minutes later: promoted to Chief Chill Officer.'
                     else:
-                        if t<4: state=IdleFrame('light',2,t); label='你不在时，先偷偷放松一下。'
-                        elif t<8: state=IdleFrame('deep',0,t-4); label='等了很久，抱着大尾巴睡着了。'
-                        elif t<9.8: state=IdleFrame('wake',0,(t-8)/1.8); label='你回来，它抖抖毛，马上接着工作。'
-                        else: label='第一下按键就响应，不用等它醒完。'
+                        if t<4: state=IdleFrame('light',2,t); label='No one around? A little break cannot hurt.'
+                        elif t<8: state=IdleFrame('deep',0,t-4); label='That fluffy tail doubles as a blanket.'
+                        elif t<9.8: state=IdleFrame('wake',0,(t-8)/1.8); label='Oh, you are back! Definitely not sleeping.'
+                        else: label='First key? On it. Even mid-wake-up.'
                     pet.input.poll=lambda now,f=f:f
                     pet.idle_controller.update=lambda seconds,now,state=state:state
                     pet.start=time.monotonic()-t
                     pet.tick()
                     board=Image.new('RGB',(720,1280),'#eeeae1')
                     d=ImageDraw.Draw(board)
-                    d.text((56,92),'桌宠搭子 / WINDOWS',font=small_font,fill='#687567')
+                    d.text((56,92),'DeskBuddy / WINDOWS',font=small_font,fill='#687567')
                     d.text((56,154),title,font=title_font,fill='#283b30')
                     tile=pet.rendered.resize((700,590),Image.Resampling.LANCZOS)
                     board.paste(tile,(10,300),tile)
                     # Wrap the single caption into comfortably readable lines.
-                    for line,text in enumerate([label[j:j+20] for j in range(0,len(label),20)]):
+                    lines=['You type. They tap.','You click. They hustle.'] if mode=='typing' else textwrap.wrap(label,width=40)
+                    for line,text in enumerate(lines):
                         d.text((56,950+line*43),text,font=body_font,fill='#35483b')
-                    d.text((56,1114),'9 位动物伙伴 · 离线运行 · 键鼠联动',font=small_font,fill='#687567')
-                    d.text((56,1160),'输入为演示回放；待机过程已加速展示。',font=small_font,fill='#687567')
+                    d.text((56,1114),'9 animal coworkers. Offline. On your side.',font=small_font,fill='#687567')
+                    d.text((56,1160),'Simulated input. Idle time sped up for this demo.',font=small_font,fill='#687567')
                     encoder.stdin.write(board.tobytes())
                     if i==48: board.save(output/(filename+'-cover.png'))
                 encoder.stdin.close()

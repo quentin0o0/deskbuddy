@@ -51,10 +51,10 @@ def check():
                 tile=sequences[col][i]
                 board.paste(tile,(col*320+7,0),tile)
             d=ImageDraw.Draw(board)
-            d.text((160,278),'狐狸',font=font,anchor='mm',fill='#343b39')
-            d.text((480,278),'小熊猫',font=font,anchor='mm',fill='#343b39')
+            d.text((160,278),'Fox',font=font,anchor='mm',fill='#343b39')
+            d.text((480,278),'Red Panda',font=font,anchor='mm',fill='#343b39')
             animation.append(board)
-        animation[0].save(ROOT/'neck-motion-preview.gif',save_all=True,
+        animation[0].save(ROOT/'media/head-turn-preview.gif',save_all=True,
                           append_images=animation[1:],duration=125,loop=0)
         print('PASS: clean head/body separation; neck coverage at 34 poses per animal; motion preview rendered')
     finally:

@@ -4,17 +4,7 @@ import math
 from animals import red_tail, soft_shape
 
 # Three light-idle actions, one deep-idle posture, one wake-up sequence.
-ACTIONS = {
- 'cat': ('反复打哈欠','舔前爪','拱背伸懒腰','蜷身埋爪睡觉','惊醒睁眼、抬头伸爪'),
- 'panda': ('捧竹啃咬','转动竹竿挑嫩叶','挠挠圆肚皮','抱竹后仰打盹','竹竿滑落，连忙接住放好'),
- 'red_panda': ('梳理环纹长尾','直起上身左右张望','双爪遮脸再偷看','缩成毛团，尾巴围住身体','从尾圈探头、抖松毛发'),
- 'rabbit': ('鼻尖连续翕动','抱住长耳梳理','后脚轻点地面','收脚成面包，长耳垂下休息','长耳抬起后轻甩，前爪归位'),
- 'corgi': ('吐舌轻喘','短尾快速摇摆','后脚挠颈侧','趴平伸后腿，下巴枕在键盘边','先竖耳再歪头，撑起上身'),
- 'capybara': ('慢慢嚼草','小圆耳轮流轻颤','缓慢转头，橘子随头轻晃','端坐闭目，头渐渐下沉','鼻尖动两下，缓慢抬头坐正'),
- 'otter': ('双爪搓洗脸颊','翻转把玩小石子','低头梳理腹部绒毛','抱石侧卧，身体轻轻起伏','先护住石子，再放下坐起'),
- 'fox': ('双耳分别转向听音','歪头追踪远处动静','尾尖扫过鼻子后缩鼻','坐着低头，蓬尾盖住口鼻','双耳朝前、探鼻确认，再收尾上岗'),
- 'frog': ('鸣囊有节奏鼓起','闭眼吞咽一下','交替收伸折叠后腿','低伏闭眼，喉部轻微呼吸','眼睛睁圆、撑起前身并收好后腿'),
-}
+ACTIONS = {'cat': ('Serial yawns', 'Paw polish', 'Big stretch', 'Paws tucked. Lights out.', 'Startle, stretch, back to keys'), 'panda': ('Bamboo snack', 'Leaf inspection', 'Belly scratch', 'Hug bamboo. Doze off.', 'Catch falling bamboo'), 'red_panda': ('Tail grooming', 'Lookout duty', 'Peekaboo', 'Fluff ball mode', 'Peek out. Shake the fluff.'), 'rabbit': ('Nose wiggles', 'Ear grooming', 'Foot taps', 'Loaf mode', 'Lift ears. Shake. Ready.'), 'corgi': ('Happy panting', 'Tiny tail wags', 'Neck scratch', 'Chin down. Legs out.', 'Ears up. Head tilt. Ready.'), 'capybara': ('Slow grass snack', 'Little ear flicks', 'Unhurried head turns', 'Zen break', 'Nose twitch. Slow return.'), 'otter': ('Cheek scrub', 'Pebble flips', 'Belly grooming', 'Cuddle the pebble', 'Protect pebble. Sit up.'), 'fox': ('Listening ears', 'Curious head tilt', 'Tail tickles nose', 'Tail over nose', 'Ears forward. Back on duty.'), 'frog': ('Throat pulses', 'Blink and swallow', 'Leg stretches', 'Low and quiet', 'Eyes open. Legs tucked.')}
 
 @dataclass(frozen=True)
 class IdleFrame:

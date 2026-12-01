@@ -39,9 +39,9 @@ def check():
     stages=[IdleFrame('light',i,1) for i in range(3)]+[IdleFrame('deep',0,2),IdleFrame('wake',0,.4)]
     gallery=Image.new('RGB',(1250,9*240+65),'#eeeae1')
     d=ImageDraw.Draw(gallery)
-    font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',14)
+    font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',11)
     title=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',19)
-    for j,label in enumerate(('1 分钟 · 动作一','1 分钟 · 动作二','1 分钟 · 动作三','5 分钟 · 休息','恢复输入 · 回神')):
+    for j,label in enumerate(('1 min · Little break','1 min · Side quest','1 min · One more thing','5 min · Off duty','Back to work')):
         d.text((j*250+125,28),label,font=title,fill='#343b39',anchor='mm')
     try:
         for row,(kind,(name,_,_)) in enumerate(ANIMALS.items()):
@@ -63,7 +63,7 @@ def check():
             pet.tick()
             assert pet.left[0]<202 and pet.right!=[326.,329.]
             pet.input.poll=lambda now:still
-        gallery.save(ROOT/'idle-actions-preview.png')
+        gallery.save(ROOT/'media/idle-playbook.png')
         print('PASS: 45 animation poses render, all 9 animals immediately follow input while waking')
     finally:
         pet.root.destroy()

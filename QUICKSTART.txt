@@ -1,14 +1,39 @@
-桌宠搭子 · Windows 试用版 0.2
+DeskBuddy 0.2.1 | Windows x64 Preview
+A tiny coworker with questionable work ethic.
 
-1. 解压整个文件夹，双击 DeskBuddy.exe。无需安装 Python。
-2. 拖动宠物移动，右键切换动物、尺寸、设置和预览动作。
-3. Ctrl + Alt + H 隐藏 / 恢复；任务栏托盘也能恢复和退出。
-4. 设置支持位置锁定、点击穿透、省电、全屏自动隐藏和开机启动。
-   点击穿透后，请从托盘选择“恢复显示并允许鼠标操作”。
-5. 无操作 1 分钟轮播专属动作；5 分钟休息；恢复输入即可唤醒。
-6. 配置保存在本目录 settings.json，位置和尺寸会记忆。
-7. 软件离线运行，不保存键入内容、不上传键鼠数据，无需注册账户。
+WELCOME TO YOUR NEW OFFICE
 
-卸载：若启用了开机启动，先在设置中关闭，然后退出并删除文件夹。
-试用版尚未代码签名；请从开发者提供的原始发布包获取，不要关闭系统安全防护。
-当前主要测试环境为 Windows 11；其他电脑、显示缩放比例及多屏组合仍需试用反馈。
+1. Extract the entire folder. Open DeskBuddy.exe. No Python needed.
+2. Drag your buddy to a good spot. Right-click to meet the rest of the crew.
+3. Ctrl+Alt+H hides or brings it back. The system tray works too.
+4. Right-click > Settings for position locking, click-through, power saver,
+   full-screen hiding, and optional launch at Windows sign-in.
+5. If clicks pass through your buddy, use the tray's recovery option.
+
+BREAK POLICY
+
+After 1 idle minute: three animal-specific side quests on a loop.
+After 5 idle minutes: off duty. Please respect the nap.
+When you return: a personal wake-up animation, with immediate input response.
+Try the 32-second preview from the right-click menu to see it all at once.
+
+YOUR DESK, YOUR SETTINGS
+
+The app remembers its size, position, animal, and options in settings.json
+beside the executable. Keep the entire folder, including _internal.
+Launching at Windows sign-in is off by default. To uninstall, disable that
+option if enabled, quit from the tray, then delete the folder.
+
+PRIVACY
+
+Input is read locally to animate your buddy. Typed text is not logged.
+No account, telemetry, or network access is required to use the app.
+
+PREVIEW NOTES
+
+Unsigned Windows x64 build, locally tested on Windows 11. Other machines,
+DPI scales, and monitor combinations need more testing. Get the original
+archive from the project's release page and keep system security enabled.
+Numpad-specific and scroll-wheel animations are not available yet.
+
+Want to help? Fill in FEEDBACK.txt after a week. No personal details needed.

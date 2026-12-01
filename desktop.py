@@ -90,11 +90,11 @@ class Desktop:
         import pystray
         def action(command):
             return lambda icon,item:self.queue.put(command)
-        self.icon=pystray.Icon('DeskBuddy',image.resize((64,64)),'桌宠搭子',pystray.Menu(
-            pystray.MenuItem('显示 / 隐藏（Ctrl+Alt+H）',action('visibility'),default=True),
-            pystray.MenuItem('恢复显示并允许鼠标操作',action('recover')),
-            pystray.MenuItem('桌宠设置',action('settings')),
-            pystray.MenuItem('退出桌宠',action('quit'))))
+        self.icon=pystray.Icon('DeskBuddy',image.resize((64,64)),'DeskBuddy',pystray.Menu(
+            pystray.MenuItem('Show / hide (Ctrl+Alt+H)',action('visibility'),default=True),
+            pystray.MenuItem('Bring back buddy and restore mouse interaction',action('recover')),
+            pystray.MenuItem('Settings',action('settings')),
+            pystray.MenuItem('Quit DeskBuddy',action('quit'))))
         threading.Thread(target=self.icon.run,daemon=True,name='desktop-tray').start()
 
     def stop(self):

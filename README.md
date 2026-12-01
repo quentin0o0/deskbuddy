@@ -1,62 +1,80 @@
-# 桌宠搭子
+# DeskBuddy
 
-![九只动物伙伴](animals-preview.png)
+### A tiny coworker with questionable work ethic.
 
-## 从源码运行和构建
+You type. They tap. You take a break. They take it personally.
 
-Windows / Python 3.12：
+DeskBuddy brings nine little animal coworkers to your Windows desktop. They follow your keyboard and mouse, sneak in a few side quests when you are away, and scramble back to work when you return.
+
+![Meet your new coworkers](media/meet-the-crew.png)
+
+## Your desk just got a little less lonely
+
+- **One paw per job.** Keyboard and mouse work together, including mirrored mouse motion from your buddy's point of view.
+- **Nine distinct personalities.** A night-shift cat, a bamboo boss, a professional nap enthusiast, and six more coworkers.
+- **Breaks with character.** After one idle minute, each buddy cycles through three personal rituals. After five minutes, it is officially off duty.
+- **Caught napping? Back to tapping.** Each animal has its own wake-up. Your first input still gets a response during the animation.
+- **A polite desktop guest.** Lock its position, let clicks pass through, hide it for full-screen apps, or send it away with Ctrl+Alt+H.
+- **Offline by design.** No account, no typed-text logging, no telemetry, and no network connection needed to use the app.
+
+## Meet the crew
+
+- **Black Cat — Night Shift:** yawns through deadlines, then curls up on the job.
+- **Panda — Bamboo Boss:** very committed to snack-based management.
+- **Red Panda — Break Specialist:** believes every tail is a travel pillow.
+- **Bunny — Strawberry Cloud:** tiny nose wiggles, surprisingly serious typing.
+- **Corgi — Loaf Manager:** short legs, enthusiastic work ethic.
+- **Capybara — Chief Chill Officer:** the deadline is temporary. Inner peace is forever.
+- **Otter — Pebble Collector:** would like to show you one extremely important rock.
+- **Fox — Idea Scout:** listening for inspiration. Or snacks.
+- **Frog — Lily Pad Developer:** stretching legs between extremely important frog tasks.
+
+## Take one home
+
+1. Open this repository's **Releases** page.
+2. Download **DeskBuddy-v0.2.1-Windows-x64.zip**.
+3. Extract the entire folder, then open **DeskBuddy.exe**.
+
+No Python installation is needed for the Windows download. Keep the `_internal` folder beside the executable.
+
+**Right-click your buddy** to switch animals, change size, open settings, or preview the complete idle-and-wake sequence in 32 seconds.
+
+**Ctrl+Alt+H** hides or brings it back. The system tray offers settings, recovery, and quit. If click-through is enabled, choose **Bring back buddy and restore mouse interaction** from the tray.
+
+The app remembers your animal, size, position, and preferences in `settings.json` next to the executable. Launching at Windows sign-in is optional and off by default. To remove the app, turn that option off, quit, and delete its folder.
+
+## See what happens when the boss leaves
+
+![Two very curious coworkers](media/head-turn-preview.gif)
+
+[Explore the full idle playbook](media/idle-playbook.png). Short vertical demo videos, covers, and ready-to-use captions are included in the separate **DeskBuddy-v0.2.1-Press-Kit.zip** download.
+
+Demo footage uses the actual renderer with simulated input. Waiting time is sped up and marked in the videos.
+
+## Build your own tiny office
+
+For Windows with Python 3.12:
 
 ```powershell
 python -m pip install --target vendor -r requirements-build.txt
 python pet.pyw
 ```
 
-在项目目录运行 `build.ps1` 可生成 `dist/DeskBuddy/DeskBuddy.exe` 和可分发 ZIP。脚本会准备 Tcl/Tk 运行库，依赖和运行库不提交到 Git。打包脚本会携带使用说明、反馈表及第三方许可。
+Run `build.ps1` from the project folder to build the portable Windows app and release archive. It prepares Tcl/Tk automatically. Dependencies and generated runtime files stay out of Git.
 
-如需重新生成宣传视频，另外运行 `python -m pip install --target media-tools imageio-ffmpeg`，再运行 `python render_promos.py`。
+To regenerate the promo videos:
 
-## 0.2 试用版
+```powershell
+python -m pip install --target media-tools imageio-ffmpeg
+python render_promos.py
+```
 
-优先运行 `dist/DeskBuddy/DeskBuddy.exe`，也可解压 `DeskBuddy-Windows-0.2.zip` 后双击程序，无需安装 Python。请保留整个文件夹，不能只复制 EXE。
+The focused checks are `check_pet.py`, `check_animals.py`, `check_idle.py`, `check_neck.py`, and `check_desktop.py`. They exercise input mapping, all nine characters, idle timing, neck continuity, and desktop settings without injecting system keystrokes.
 
-本轮改进：九只动物统一为完整头部与身体图层；待机切换增加缓动；快速输入时有不同的工作表情；鼠标继续按面对用户的动物视角镜像联动。
+## Help this little office grow
 
-右键 → 桌宠设置：位置锁定、点击穿透、全屏自动隐藏、省电模式和开机启动。位置、尺寸、动物和选项保存在程序目录 `settings.json`。开机启动默认关闭，只有主动勾选时才写入当前用户启动项。
+Try a buddy for a week. Tell us which animal you kept, which motion made you smile, and what made you hide or close it. Use the included [feedback form](release-materials/FEEDBACK.txt), or open a GitHub issue with reproducible problems. Please leave out private typed text and personal desktop details.
 
-按 **Ctrl+Alt+H** 隐藏或恢复。托盘菜单支持显示/隐藏、恢复鼠标操作、设置和退出。全屏应用仅影响宠物所在显示器。再次启动同一程序会恢复已有实例。隐藏期间暂停绘制；工作、轻待机、睡眠使用不同帧率。
+This is an **unsigned Windows x64 preview**, tested locally on Windows 11. Different computers, DPI settings, and multi-monitor layouts still need real-world feedback. Basic keyboard and arrow keys are mapped; numpad-specific animations and wheel animations are not yet included. Full-screen hiding uses Windows window-bound detection and may not recognize every game's window mode.
 
-当前为未签名试用包；已在本机 Windows 11 做独立 EXE、自检及托盘检查，其他机器与多显示器实际组合仍需试用验证。源码构建运行 `build.ps1`，需要项目内 `vendor` 中的 PyInstaller 和 pystray。
-
-三条竖屏演示、封面、招募文案和自愿反馈表位于 `release-materials`。视频采用真实渲染器和模拟输入，待机过程加速并已标注。
-
-Windows 透明置顶桌面宠物。双击 `启动黑猫.bat` 会优先运行已打包的 EXE；源码模式需要 Python 3、Pillow 和 pystray。
-
-右键 → **切换动物（9 位伙伴）**，可随时替换造型，下次启动会记住最后选择。黑猫保留，新增熊猫（竹叶）、小熊猫（条纹尾巴）、垂耳兔（蝴蝶结）、柯基（吐舌）、水豚（头顶橘子）、水獭（贝壳吊坠）、狐狸（围巾）与青蛙（荷叶帽）。所有动物共用键鼠联动、透明背景及尺寸设置。
-
-- 拖动黑猫调整位置，右键打开菜单，可调整大小、演示动画或退出。
-- 默认显示尺寸为 306 × 258，可通过右键菜单切换 45%、60%、80% 大小。
-- 鼠标位于画面左侧；键盘与鼠标朝向黑猫，空格键靠近黑猫，键盘具有俯视透视。
-- 鼠标停止使用约 0.25 秒后，两只前爪放回键盘；打字时由对应一侧前爪按键，按键变成金色。
-- 使用鼠标时，画面左侧前爪握住鼠标，另一只前爪响应键盘。鼠标移动按面对用户的动物视角旋转 180°：真实向上，画面中的鼠标向下（动物向前推）；真实向左，画面中向右。爪子同步跟随。左右点击对应鼠标按钮变成金色。
-- 两条输入通道独立工作，可以同时打字与移动鼠标。
-- 空闲时眨眼、两只前爪回到键盘。透明边缘不混入紫色底色。
-
-输入通过 Windows GetAsyncKeyState / GetCursorPos 本地读取，仅在内存中保留当前按下的键和动画所需位置，不保存键入文本，不访问网络，不拦截或模拟真实输入。
-
-当前键盘为常见 60% 主键区和方向键，支持字母、数字、F1–F12、修饰键及常用标点；数字小键盘和鼠标滚轮暂未映射。多键同时按下会全部高亮，单只前爪指向最新键。移动范围限制在宠物的鼠标垫内，停止移动后回中。
-
-## 待机与回神
-
-闲置指 Windows 当前会话没有键盘、鼠标移动、点击或滚轮输入。满 60 秒，三个专属动作各播放 8 秒并循环；其中哈欠、轻喘等动作在各自片段内连续重复。满 300 秒切换到专属休息姿态并保持呼吸。任何输入会唤回宠物，回神约 1.8 秒，真实按键与鼠标从第一帧就继续联动。
-
-右键 → **预览待机与唤醒（32秒）**：先轮播 24 秒轻待机，再演示 6 秒休息和约 2 秒回神。使用键鼠可提前结束预览。所有动作仅为无声视觉动画。
-
-- **黑猫**：1 分钟：反复打哈欠、舔前爪、拱背伸懒腰；5 分钟：蜷身埋爪睡觉；回神：惊醒睁眼、抬头伸爪。
-- **熊猫**：1 分钟：捧竹啃咬、转动竹竿挑嫩叶、挠挠圆肚皮；5 分钟：抱竹后仰打盹；回神：竹竿滑落，连忙接住放好。
-- **小熊猫**：1 分钟：梳理环纹长尾、直起上身左右张望、双爪遮脸再偷看；5 分钟：缩成毛团，尾巴围住身体；回神：从尾圈探头、抖松毛发。
-- **垂耳兔**：1 分钟：鼻尖连续翕动、抱住长耳梳理、后脚轻点地面；5 分钟：收脚成面包，长耳垂下休息；回神：长耳抬起后轻甩，前爪归位。
-- **柯基**：1 分钟：吐舌轻喘、短尾快速摇摆、后脚挠颈侧；5 分钟：趴平伸后腿，下巴枕在键盘边；回神：先竖耳再歪头，撑起上身。
-- **水豚**：1 分钟：慢慢嚼草、小圆耳轮流轻颤、缓慢转头，橘子随头轻晃；5 分钟：端坐闭目，头渐渐下沉；回神：鼻尖动两下，缓慢抬头坐正。
-- **水獭**：1 分钟：双爪搓洗脸颊、翻转把玩小石子、低头梳理腹部绒毛；5 分钟：抱石侧卧，身体轻轻起伏；回神：先护住石子，再放下坐起。
-- **狐狸**：1 分钟：双耳分别转向听音、歪头追踪远处动静、尾尖扫过鼻子后缩鼻；5 分钟：坐着低头，蓬尾盖住口鼻；回神：双耳朝前、探鼻确认，再收尾上岗。
-- **青蛙**：1 分钟：鸣囊有节奏鼓起、闭眼吞咽一下、交替收伸折叠后腿；5 分钟：低伏闭眼，喉部轻微呼吸；回神：眼睛睁圆、撑起前身并收好后腿。
+Original app artwork is drawn in code. Third-party runtime licenses and the unmodified pystray source are included with the Windows distribution.

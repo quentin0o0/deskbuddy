@@ -10,6 +10,6 @@ $env:TCL_LIBRARY = Join-Path $PSScriptRoot 'runtime\tcl\tcl8.6'
 $env:TK_LIBRARY = Join-Path $PSScriptRoot 'runtime\tcl\tk8.6'
 python -m PyInstaller --noconfirm --windowed --onedir --noupx --name DeskBuddy --icon assets\deskbuddy.ico --paths vendor --collect-submodules pystray --exclude-module numpy pet.pyw
 if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
-Copy-Item -LiteralPath '.\QUICKSTART.txt' -Destination '.\dist\DeskBuddy\使用说明.txt' -Force
+Copy-Item -LiteralPath '.\QUICKSTART.txt' -Destination '.\dist\DeskBuddy\QUICKSTART.txt' -Force
 python package_release.py
 if ($LASTEXITCODE -ne 0) { throw 'Packaging failed' }

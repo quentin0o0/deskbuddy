@@ -2,15 +2,15 @@
 from PIL import Image, ImageChops
 
 ANIMALS = {
-    'cat': ('黑猫 · 夜班搭子', '#292e3a', '#141821'),
-    'panda': ('熊猫 · 竹子主管', '#30333b', '#20232b'),
-    'red_panda': ('小熊猫 · 摸鱼高手', '#86543e', '#764936'),
-    'rabbit': ('垂耳兔 · 草莓奶糖', '#eee2d8', '#b8a6a2'),
-    'corgi': ('柯基 · 面包店长', '#cf9252', '#936239'),
-    'capybara': ('水豚 · 温泉部长', '#af8969', '#796048'),
-    'otter': ('水獭 · 贝壳收藏家', '#92755e', '#594a41'),
-    'fox': ('狐狸 · 灵感捕手', '#c8834c', '#b77644'),
-    'frog': ('青蛙 · 荷叶程序员', '#86aa65', '#456947'),
+    'cat': ('Black Cat · Night Shift', '#292e3a', '#141821'),
+    'panda': ('Panda · Bamboo Boss', '#30333b', '#20232b'),
+    'red_panda': ('Red Panda · Break Specialist', '#86543e', '#764936'),
+    'rabbit': ('Bunny · Strawberry Cloud', '#eee2d8', '#b8a6a2'),
+    'corgi': ('Corgi · Loaf Manager', '#cf9252', '#936239'),
+    'capybara': ('Capybara · Chief Chill Officer', '#af8969', '#796048'),
+    'otter': ('Otter · Pebble Collector', '#92755e', '#594a41'),
+    'fox': ('Fox · Idea Scout', '#c8834c', '#b77644'),
+    'frog': ('Frog · Lily Pad Developer', '#86aa65', '#456947'),
 }
 
 def body(p,fur,belly):

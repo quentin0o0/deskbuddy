@@ -98,7 +98,7 @@ class Pet:
             os.environ['TCL_LIBRARY'] = str(runtime / 'tcl8.6')
             os.environ['TK_LIBRARY'] = str(runtime / 'tk8.6')
             self.root = tk.Tk()
-        self.root.title('黑猫 · 键盘搭子')
+        self.root.title('DeskBuddy · Black Cat')
         self.root.overrideredirect(True)
         self.root.configure(bg=BG)
         self.root.attributes('-transparentcolor',BG)
@@ -131,22 +131,22 @@ class Pet:
         self.canvas.bind('<ButtonRelease-1>',self.end_drag)
         self.canvas.bind('<Button-3>',self.popup)
         self.menu = tk.Menu(self.root,tearoff=False)
-        self.menu.add_command(label='桌宠搭子 · 拖动身体可移动',state='disabled')
+        self.menu.add_command(label='DeskBuddy · Drag me to move',state='disabled')
         self.animal_var=tk.StringVar(value=self.animal)
         animal_menu=tk.Menu(self.menu,tearoff=False)
         for animal,(name,_,_) in ANIMALS.items():
             animal_menu.add_radiobutton(label=name,variable=self.animal_var,value=animal,
                                         command=lambda a=animal:self.select_animal(a))
-        self.menu.add_cascade(label='切换动物（9 位伙伴）',menu=animal_menu)
-        self.menu.add_command(label='演示键鼠联动（8 秒）',command=self.demo)
-        self.menu.add_command(label='预览待机与唤醒（32秒）',command=self.preview_idle)
+        self.menu.add_cascade(label='Meet the crew (9 buddies)',menu=animal_menu)
+        self.menu.add_command(label='Try work mode (8 seconds)',command=self.demo)
+        self.menu.add_command(label='Preview breaks and wake-up (32 seconds)',command=self.preview_idle)
         self.menu.add_separator()
-        for label,scale in [('迷你 · 45%',.45),('小巧 · 60%',.60),('适中 · 80%',.80)]:
+        for label,scale in [('Tiny · 45%',.45),('Cozy · 60%',.60),('Roomy · 80%',.80)]:
             self.menu.add_command(label=label,command=lambda s=scale:self.resize(s))
         self.menu.add_separator()
-        self.menu.add_command(label='桌宠设置',command=self.open_settings)
-        self.menu.add_command(label='隐藏（Ctrl+Alt+H恢复）',command=self.toggle_hidden)
-        self.menu.add_command(label='退出桌宠',command=self.close)
+        self.menu.add_command(label='Settings',command=self.open_settings)
+        self.menu.add_command(label='Hide (Ctrl+Alt+H to return)',command=self.toggle_hidden)
+        self.menu.add_command(label='Quit DeskBuddy',command=self.close)
         font_path = Path('C:/Windows/Fonts/consola.ttf')
         self.font = ImageFont.truetype(str(font_path),6*S) if font_path.exists() else ImageFont.load_default()
         self.root.title(ANIMALS[self.animal][0])
@@ -160,7 +160,7 @@ class Pet:
                 self.tray_ready=True
             except (ImportError,OSError) as error:
                 # Hotkey recovery remains available even without the tray backend.
-                self.root.after(400,lambda error=error:messagebox.showwarning('托盘未启动',str(error),parent=self.root))
+                self.root.after(400,lambda error=error:messagebox.showwarning('Tray unavailable',str(error),parent=self.root))
             self.root.after(100,self.heartbeat)
             self.root.after(16,self.sample_input)
 
@@ -249,32 +249,32 @@ class Pet:
             self.settings_window.lift(); return
         win=tk.Toplevel(self.root)
         self.settings_window=win
-        win.title('桌宠搭子 · 设置')
+        win.title('DeskBuddy · Settings')
         win.configure(bg='#f3f0e8')
         win.resizable(False,False)
         win.attributes('-topmost',True)
-        tk.Label(win,text='让陪伴保持舒服',font=('Microsoft YaHei UI',16,'bold'),bg='#f3f0e8',fg='#303b35').pack(anchor='w',padx=24,pady=(20,12))
-        tk.Label(win,text='隐藏 / 恢复：Ctrl + Alt + H；也可使用任务栏托盘。',bg='#f3f0e8',fg='#59635c').pack(anchor='w',padx=24,pady=(0,12))
+        tk.Label(win,text='Make yourself at home',font=('Segoe UI',16,'bold'),bg='#f3f0e8',fg='#303b35').pack(anchor='w',padx=24,pady=(20,12))
+        tk.Label(win,text='Hide / show: Ctrl + Alt + H, or use the system tray.',bg='#f3f0e8',fg='#59635c').pack(anchor='w',padx=24,pady=(0,12))
         def option(label,key,default=False):
             var=tk.BooleanVar(value=self.prefs.get(key,default))
             def changed():
                 self.prefs[key]=var.get()
                 self.desktop.styles(self.prefs.get('passthrough',False))
                 self.save_preferences()
-            tk.Checkbutton(win,text=label,variable=var,command=changed,bg='#f3f0e8',activebackground='#f3f0e8',font=('Microsoft YaHei UI',10)).pack(anchor='w',padx=20,pady=4)
-        option('锁定桌宠位置','locked')
-        option('鼠标点击穿透（托盘可恢复操作）','passthrough')
-        option('同一显示器有全屏应用时自动隐藏','hide_fullscreen',True)
-        option('省电模式（降低动画帧率）','eco')
+            tk.Checkbutton(win,text=label,variable=var,command=changed,bg='#f3f0e8',activebackground='#f3f0e8',font=('Segoe UI',10)).pack(anchor='w',padx=20,pady=4)
+        option('Lock position','locked')
+        option('Let clicks pass through (recover from tray)','passthrough')
+        option('Hide for full-screen apps on this monitor','hide_fullscreen',True)
+        option('Power saver (lower animation frame rate)','eco')
         startup=tk.BooleanVar(value=startup_enabled())
         def change_startup():
             try: set_startup(startup.get())
             except OSError as error:
                 startup.set(not startup.get())
-                messagebox.showerror('开机启动未设置',str(error),parent=win)
-        tk.Checkbutton(win,text='登录 Windows 后启动（默认关闭）',variable=startup,command=change_startup,bg='#f3f0e8',activebackground='#f3f0e8',font=('Microsoft YaHei UI',10)).pack(anchor='w',padx=20,pady=4)
-        tk.Label(win,text='输入仅用于本地动画，不保存键入内容、不联网。\n配置保存在程序目录的 settings.json。',justify='left',bg='#f3f0e8',fg='#667166').pack(anchor='w',padx=24,pady=16)
-        tk.Button(win,text='完成',command=win.destroy,width=12).pack(anchor='e',padx=24,pady=(0,20))
+                messagebox.showerror('Could not change startup setting',str(error),parent=win)
+        tk.Checkbutton(win,text='Launch at Windows sign-in (off by default)',variable=startup,command=change_startup,bg='#f3f0e8',activebackground='#f3f0e8',font=('Segoe UI',10)).pack(anchor='w',padx=20,pady=4)
+        tk.Label(win,text='Input stays local. No typed text is saved. No network access.\nPreferences live in settings.json next to the app.',justify='left',bg='#f3f0e8',fg='#667166').pack(anchor='w',padx=24,pady=16)
+        tk.Button(win,text='Done',command=win.destroy,width=12).pack(anchor='e',padx=24,pady=(0,20))
 
     def close(self):
         self.save_preferences()
